@@ -3,6 +3,7 @@ import os
 import psycopg
 from dotenv import load_dotenv
 from pymongo import MongoClient
+from datetime import datetime, timezone
 
 
 load_dotenv()
@@ -73,3 +74,26 @@ def can_contact_customer(visit_id: str) -> bool:
         raise ValueError(f"Visit {visit_id} not found.")
 
     return not result[0]
+
+
+def save_detail_interaction(
+    visit_id: str,
+    transcript: list[dict[str, str]],
+    extracted_details: dict,
+    outcome: str,
+    message: str,
+) -> None:
+    document = {
+        "visit_id": visit_id,
+        "agent": "detail",
+        "transcript": transcript,
+        "extracted_details": extracted_details,
+        "outcome": outcome,
+        "message": message,
+        "escalated": outcome == "escalate",
+        "created_at": datetime.now(timezone.utc),
+    }
+
+    with get_mongo_client() as client:
+        collection = get_interactions_collection(client)
+        collection.insert_one(document)
