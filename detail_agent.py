@@ -122,9 +122,12 @@ def evaluate_customer_details(
 def run_detail_agent(
     visit_id: str,
     customer_replies: list[str],
+    transcript: list[dict[str, str]] | None = None,
 ) -> tuple[CustomerDetails, str, str]:
     details = CustomerDetails()
-    transcript: list[dict[str, str]] = []
+
+    if transcript is None:
+        transcript = []
 
     if not can_contact_customer(visit_id):
         return details, "blocked", "Customer has opted out."

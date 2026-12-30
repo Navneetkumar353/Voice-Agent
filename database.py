@@ -116,3 +116,26 @@ def save_decision_log(
     with get_mongo_client() as client:
         collection = get_interactions_collection(client)
         collection.insert_one(document)
+
+
+def save_call_transcript(
+    visit_id: str,
+    prompt: str,
+    response: str | None,
+    message: str,
+    outcome: str,
+) -> None:
+    document = {
+        "visit_id": visit_id,
+        "agent": "calling",
+        "transcript": [
+            {"role": "assistant", "content": prompt},
+            {"role": "customer", "content": response},
+            {"role": "assistant", "content": message},
+        ],
+        "outcome": outcome,
+        "created_at": datetime.now(timezone.utc),
+    }
+
+    with get_mongo_client() as client:
+        get_interactions_collection(client).insert_one(document)
