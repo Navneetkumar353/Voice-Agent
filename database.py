@@ -25,3 +25,51 @@ def get_mongo_client():
 def get_interactions_collection(client):
     database = client[os.environ["MONGODB_DATABASE"]]
     return database["agent_interactions"]
+
+
+def save_call_response(
+    visit_id: str,
+    response: str | None,
+    response_type: str,
+) -> None:
+    with get_postgres_connection() as conn:
+        conn.execute(
+            """
+            INSERT INTO call_responses
+                (visit_id, response, response_type)
+            VALUES (%s, %s, %s)
+            """,
+            (visit_id, response, response_type),
+        )
+
+        if response_type == "opt_out":
+            conn.execute(
+                """
+                UPDATE customers
+                SET do_not_call = TRUE
+                WHERE customer_id = (
+                    SELECT customer_id
+                    FROM visits
+                    WHERE visit_id = %s
+                )
+                """,
+                (visit_id,),
+            )
+
+
+def can_contact_customer(visit_id: str) -> bool:
+    with get_postgres_connection() as conn:
+        result = conn.execute(
+            """
+            SELECT c.do_not_call
+            FROM customers c
+            JOIN visits v ON c.customer_id = v.customer_id
+            WHERE v.visit_id = %s
+            """,
+            (visit_id,),
+        ).fetchone()
+
+    if result is None:
+        raise ValueError(f"Visit {visit_id} not found.")
+
+    return not result[0]
