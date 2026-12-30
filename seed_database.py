@@ -76,11 +76,16 @@ def seed_database():
             cursor.executemany(
                 """
                 INSERT INTO waiting_list (customer_id, position)
-                VALUES (%s, %s)
+                SELECT %s, %s
+                WHERE NOT EXISTS (
+                    SELECT 1
+                    FROM visits
+                    WHERE customer_id = %s
+                )
                 ON CONFLICT (customer_id) DO NOTHING
                 """,
                 [
-                    (item["customer_id"], item["position"])
+                    (item["customer_id"], item["position"], item["customer_id"])
                     for item in data["waiting_list"]
                 ],
             )

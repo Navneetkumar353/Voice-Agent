@@ -1,3 +1,7 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "shramii-voice-agent"
 version = "0.1.0"
@@ -24,3 +28,16 @@ dev = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.setuptools]
+py-modules = [
+    "app",
+    "calling_agent",
+    "database",
+    "decision_agent",
+    "detail_agent",
+    "rag",
+    "schemas",
+    "seed_database",
+    "workflow",
+]
