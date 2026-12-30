@@ -1,4 +1,4 @@
-# Shramii Voice AI Agent
+# Voice AI Agent
 
 An AI-powered appointment confirmation and technician scheduling
 system for a home appliance repair service, developed as an
