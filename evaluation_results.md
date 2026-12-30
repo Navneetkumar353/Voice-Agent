@@ -97,3 +97,20 @@ model unavailability and correctly triggered the failure fallback.
 | Total | 43 |
 
 Final result: 43 passed in 2.97 seconds.
+
+## Detailed Test Case Execution Screenshots
+
+The following terminal captures show the actual execution
+results of the eight mandatory assignment test scenarios.
+
+### Execution Evidence — Part 1
+
+![Detailed test case results part 1](assets/screenshots/detailed-1.png)
+
+### Execution Evidence — Part 2
+
+![Detailed test case results part 2](assets/screenshots/detailed-2.png)
+
+### Execution Evidence — Part 3
+
+![Detailed test case results part 3](assets/screenshots/detailed-3.png)
