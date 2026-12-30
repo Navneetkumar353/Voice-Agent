@@ -1,4 +1,5 @@
 import os
+from datetime import time
 
 from dotenv import load_dotenv
 from langchain_core.prompts import ChatPromptTemplate
@@ -12,6 +13,7 @@ from database import (
     save_call_response,
     save_detail_interaction,
 )
+from decision_agent import get_available_slots
 
 
 load_dotenv()
@@ -31,6 +33,14 @@ DETAIL_PROMPT = ChatPromptTemplate.from_messages(
             - Extract only information explicitly provided.
             - Return missing or ambiguous values as null.
             - Express specific appointment times in 24-hour format.
+            - Extract a preferred time only when the customer specifies
+              a concrete clock time.
+            - Never convert approximate periods into exact clock times.
+            - Phrases such as "after lunch", "sometime in the evening",
+              "whenever possible", and "maybe after lunch" are ambiguous
+              and must produce preferred_time = null.
+            - "After lunch at 2 PM" is specific and represents 14:00.
+            - Ask for clarification when an exact time is unavailable.
             - Interpret appointment times as local service times.
             - Do not convert appointment times to another timezone.
             - Mark burning smells, smoke, sparks, or electrical
@@ -150,6 +160,28 @@ def run_detail_agent(
             details = merge_customer_details(details, latest_details)
 
             outcome, message = evaluate_customer_details(details)
+
+            if (
+                outcome == "clarify"
+                and details.intent != CustomerIntent.UNAVAILABLE
+                and details.preferred_time is None
+                and all((details.appliance, details.problem, details.landmark))
+                and "after lunch" in reply.casefold()
+            ):
+                afternoon_slots = [
+                    slot.strftime("%H:%M")
+                    for slot in get_available_slots(visit_id)
+                    if slot > time(12, 0)
+                ]
+
+                if afternoon_slots:
+                    message = (
+                        f"Available afternoon slots are "
+                        f"{', '.join(afternoon_slots)}. "
+                        "Which would you prefer?"
+                    )
+                else:
+                    message = "No afternoon slots are available. Would an earlier time work?"
 
             if latest_details.customer_question and outcome in {"clarify", "ready"}:
                 supported, answer = answer_customer_question(
