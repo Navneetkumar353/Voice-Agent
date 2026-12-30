@@ -496,6 +496,32 @@ ValueError: Visit V999 not found.
 
 Execution time: 2.17 seconds.
 
+## Demonstration Screenshots
+
+### Multi-turn Customer Clarification
+
+![Targeted clarification and afternoon slot suggestions](assets/screenshots/01-customer-clarification.png)
+
+### Scheduling Conflict Prevention
+
+![Fully booked technician slot handling](assets/screenshots/02-scheduling-conflict.png)
+
+### PostgreSQL Schedule and Double-Booking Verification
+
+![PostgreSQL schedule and uniqueness verification](assets/screenshots/03-postgresql-schedule.png)
+
+### MongoDB Human Escalation Records
+
+![MongoDB escalation query](assets/screenshots/04-mongodb-escalations.png)
+
+### Successful LangSmith Trace
+
+![Successful three-agent workflow](assets/screenshots/05-successful-trace.png)
+
+### Failed LangSmith Trace
+
+![Failed execution for invalid appointment](assets/screenshots/06-failed-trace.png)
+
 ## Booking Platform Integration
 
 The proposed API and webhook integration architecture is
