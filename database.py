@@ -97,3 +97,22 @@ def save_detail_interaction(
     with get_mongo_client() as client:
         collection = get_interactions_collection(client)
         collection.insert_one(document)
+
+
+def save_decision_log(
+    visit_id: str,
+    decision: str,
+    reason: str,
+) -> None:
+    document = {
+        "visit_id": visit_id,
+        "agent": "decision",
+        "decision": decision,
+        "reason": reason,
+        "escalated": decision == "escalate",
+        "created_at": datetime.now(timezone.utc),
+    }
+
+    with get_mongo_client() as client:
+        collection = get_interactions_collection(client)
+        collection.insert_one(document)
