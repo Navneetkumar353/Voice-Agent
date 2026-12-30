@@ -38,7 +38,3 @@ dist/
 .DS_Store
 Thumbs.db
 
-# Internal development documentation
-AGENTS.md
-SPEC.md
-PLAN.md
