@@ -70,6 +70,11 @@ class CustomerDetails(BaseModel):
         description="Current appointment-related intent of the customer.",
     )
 
+    customer_question: str | None = Field(
+        default=None,
+        description="Question the customer asks about repair services or pricing.",
+    )
+
     @field_validator("preferred_time")
     @classmethod
     def normalize_preferred_time(

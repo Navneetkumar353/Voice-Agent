@@ -1,0 +1,30 @@
+{
+  "faq": [
+    {
+      "id": "FAQ001",
+      "question": "Which appliances are supported?",
+      "answer": "We service washing machines, refrigerators, televisions, air conditioners and microwave ovens.",
+      "keywords": ["appliances supported", "which appliances", "supported appliances", "kaun se appliance"]
+    },
+    {
+      "id": "FAQ002",
+      "question": "What are the service hours?",
+      "answer": "Technician visits are available between 9 AM and 6 PM, subject to appointment availability.",
+      "keywords": ["service hours", "working hours", "opening hours", "service timing"]
+    },
+    {
+      "id": "FAQ003",
+      "question": "Can I reschedule my appointment?",
+      "answer": "Yes. Appointments can be rescheduled subject to technician availability.",
+      "keywords": ["reschedule", "change appointment", "change booking"]
+    }
+  ],
+  "pricing": [
+    {
+      "id": "PRICE001",
+      "question": "What is the inspection charge?",
+      "answer": "The mock appliance inspection charge is INR 299.",
+      "keywords": ["inspection charge", "inspection fee", "inspection cost", "checking charge", "inspection ka charge"]
+    }
+  ]
+}
