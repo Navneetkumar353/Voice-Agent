@@ -1,0 +1,41 @@
+{
+  "customers": [
+    {"customer_id": "C001", "name": "Rahul Sharma"},
+    {"customer_id": "C002", "name": "Priya Patel"},
+    {"customer_id": "C003", "name": "Amit Verma"},
+    {"customer_id": "C004", "name": "Neha Singh"},
+    {"customer_id": "C005", "name": "Vikram Rao"},
+    {"customer_id": "C006", "name": "Anjali Gupta"},
+    {"customer_id": "C007", "name": "Rohit Mehta"},
+    {"customer_id": "C008", "name": "Sneha Joshi"},
+    {"customer_id": "C009", "name": "Arjun Das"},
+    {"customer_id": "C010", "name": "Kavya Nair"},
+    {"customer_id": "C011", "name": "Karan Shah"},
+    {"customer_id": "C012", "name": "Divya Iyer"},
+    {"customer_id": "C013", "name": "Manish Yadav"},
+    {"customer_id": "C014", "name": "Pooja Kapoor"}
+  ],
+  "technicians": [
+    {"technician_id": "T001", "name": "Suresh Kumar"},
+    {"technician_id": "T002", "name": "Rajesh Mishra"},
+    {"technician_id": "T003", "name": "Deepak Jha"}
+  ],
+  "visits": [
+    {"visit_id": "V001", "customer_id": "C001", "technician_id": "T001", "visit_date": "2026-12-30", "time_slot": "09:00"},
+    {"visit_id": "V002", "customer_id": "C002", "technician_id": "T001", "visit_date": "2026-12-30", "time_slot": "10:00"},
+    {"visit_id": "V003", "customer_id": "C003", "technician_id": "T001", "visit_date": "2026-12-30", "time_slot": "11:00"},
+    {"visit_id": "V004", "customer_id": "C004", "technician_id": "T001", "visit_date": "2026-12-30", "time_slot": "14:00"},
+    {"visit_id": "V005", "customer_id": "C005", "technician_id": "T002", "visit_date": "2026-12-30", "time_slot": "09:00"},
+    {"visit_id": "V006", "customer_id": "C006", "technician_id": "T002", "visit_date": "2026-12-30", "time_slot": "10:00"},
+    {"visit_id": "V007", "customer_id": "C007", "technician_id": "T002", "visit_date": "2026-12-30", "time_slot": "11:00"},
+    {"visit_id": "V008", "customer_id": "C008", "technician_id": "T003", "visit_date": "2026-12-30", "time_slot": "09:00"},
+    {"visit_id": "V009", "customer_id": "C009", "technician_id": "T003", "visit_date": "2026-12-30", "time_slot": "10:00"},
+    {"visit_id": "V010", "customer_id": "C010", "technician_id": "T003", "visit_date": "2026-12-30", "time_slot": "11:00"}
+  ],
+  "waiting_list": [
+    {"customer_id": "C011", "position": 1},
+    {"customer_id": "C012", "position": 2},
+    {"customer_id": "C013", "position": 3},
+    {"customer_id": "C014", "position": 4}
+  ]
+}
